@@ -532,7 +532,8 @@ let fail = 0; const REAL = true; const ok = (c, msg) => { if (!REAL && /analyseu
         const X = p.poolExt(p.poolOfAge(p.core.seed(wet.path))), rain = SL.strokesOf("rain").map((st) => st.map(([x, y]) => [300 + x * 8, 170 + y * 8]));
         ok(X && SL.arrived(p.bahroSt(p.poolOfAge(p.core.seed(wet.path))), now), "l'ardoise : arrivée au matin après le 17");
         ok(SL.trace(X, rain, now).effect === "rain", "l'ardoise : la pluie tracée, reconnue");
-        const before = an(wet);  ok(!before.slateAct && (before.harvest || {}).gives.includes("ash"), "avant : pas d'acte, l'Âge donne des cendres");
+        const before = an(wet), gifted = !!(before.slateAct && before.slateAct.gift); /* un jour sur trente, un don arrive sans qu'on ait rien tracé (SL.giftFor) : le test ne dépend pas de la date */
+        ok(gifted || (!before.slateAct && (before.harvest || {}).gives.includes("ash")), "avant : pas d'acte (ou le don du jour), l'Âge donne des cendres");
         await p.slateOnOpen(dry); ok(X.slate.sent && X.slate.sent.outcome === "refused", "l'accord : la pluie sur un monde sans eau ne découle de rien, refusée (" + JSON.stringify(X.slate.sent) + ")");
         X.slate.sent = null; SL.trace(X, rain, now);
         await p.slateOnOpen(wet); ok(X.slate.sent && X.slate.sent.outcome === "done" && X.slate.sent.name === "Cendres Mouillees", "le prochain Livre ouvert : l'ardoise part pour lui");
