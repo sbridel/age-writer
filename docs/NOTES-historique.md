@@ -699,6 +699,11 @@ Note : `claude/CATALOGUE-merveilles.md` (projet, revue validée le 22 oct.), ét
 
 Demande de l'auteur (comme les plugins qui rangent leurs commandes sous une icône) : `src/ribbon-menu.js` (`MAIN`, `DEV`, `entriesOf`, `install`) : deux icônes du ruban (montagne, clé) ouvrent un `Menu` d'Obsidian ; chaque entrée est une commande enregistrée (nom de la palette sans préfixe, grisée si son `checkCallback` refuse), lancée par `executeCommandById` ; la première entrée du menu principal garde l'ancien geste (`RBK.ribbon`). L'icône « livre » du moteur (`src/engine/plugin.js`) est retirée (la commande reste). Test : `test/ribbon.test.js` (chaque commande rangée une fois, aucun menu ne cite une commande absente). Guide : la phrase du ruban.
 
+## 2.11.10 — Le plein écran sous Obsidian 1.16 (25 déc. 2026)
+
+Remarque de l'auteur, capture à l'appui : « la nouvelle interface entre en conflit avec le plein écran ». Obsidian mobile 1.16 (2 déc. 2026) dessine en natif, sur iOS et Android 12+, les boutons de l'en-tête, la barre de navigation flottante et le bouton « nouvelle note » : ils sont posés par-dessus la WebView, et le Relto en plein écran mobile (accroché à `body`, `z-index: 10000`) ne peut pas les recouvrir. `src/ui-relto.js` (`mobileFull`) : la classe `age-relto-fullbody` sur `body` le temps du plein écran (retirée en sortant, quand la note se ferme, et dans `onunload` de `src/entry.js`) ; `src/styles.ext.css` : cette classe cache `.app-container` (et l'en-tête, la barre de navigation, la barre d'outils mobile), en comptant qu'Obsidian cache un bouton natif quand son élément de page est caché : à vérifier sur le téléphone de l'auteur. En attendant, Réglages → Interface → interface native désactivée.
+Note : un test d'intégration (« avant : pas d'acte, l'Âge donne des cendres ») échoue aussi sans ce changement ; sans doute lié à la date (l'hiver), à regarder.
+
 ## 2.11.9 — Des Clefs à la bonne taille (27 nov. 2026)
 
 Remarques de l'auteur : « il y a des capstones un peu grosses », puis « j'aime pas le socle des lampes ». Mesure des huit Clefs en 5×5 (case de 80 px) : statuette 88, abeille 97, main 101, aiguille 121, horloge 126, tour 130, flamboyante 172, rayonnante 194 (un Verrou : 87). `src/relto-baykh.js` :

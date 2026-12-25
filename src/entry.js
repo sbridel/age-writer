@@ -249,7 +249,7 @@ module.exports = function build(Base, core, AGEX) {
       this.app.workspace.onLayoutReady(() => { guard("scan", () => this.initialScan()); window.setTimeout(() => guard("welcome", () => this.welcomeOnce()), 2500); window.setTimeout(() => guard("nouveautés", () => this.newsOnStart()), 3500); });
     }
 
-    onunload() {
+    onunload() { try { document.body.classList.remove("age-relto-fullbody"); } catch { /* rien */ } // l'interface d'Obsidian, cachée pendant le plein écran mobile, revient
       this.stopSound(); this.live.clear(); for (const t of this.lawTimers.values()) clearTimeout(t); clearTimeout(this.liveTimer);
       // une sauvegarde en attente (réglages, état de la loi, pages repliées…) ne doit pas être perdue
       if (this.saveTimer) { clearTimeout(this.saveTimer); this.saveTimer = 0; guard("save", () => this.saveSettings()); }
