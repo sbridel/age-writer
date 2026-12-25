@@ -825,6 +825,10 @@
 .age-relto__tipcard.is-empty { color: transparent; border-color: rgba(205,189,148,0.18); }
 .age-relto.is-touch .age-relto__tipcard { font-size: 0.85em; min-height: 2.2em; padding: 4px 8px; }
 /* plein écran mobile : le navigateur du téléphone refuse le vrai plein écran ; le Relto se fixe sur tout l'écran */
+/* Obsidian 1.16 sur téléphone : l'en-tête, la barre de navigation flottante et le bouton « nouvelle note » sont des boutons natifs, posés par-dessus la page,
+   qu'aucun z-index ne recouvre. Le temps du plein écran mobile, on cache toute l'interface d'Obsidian (le Relto est accroché à la page, hors de `.app-container`). */
+html body.age-relto-fullbody .app-container, html body.age-relto-fullbody .app-container .mobile-navbar, html body.age-relto-fullbody .app-container .view-header, html body.age-relto-fullbody .app-container .mobile-toolbar { visibility: hidden; }
+html body.age-relto-fullbody .app-container .mobile-navbar, html body.age-relto-fullbody .app-container .mobile-toolbar { display: none; }
 .age-relto.is-mobilefull { position: fixed; inset: 0; z-index: 10000; margin: 0; max-width: none; border-radius: 0; padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0); background: #0d0b09; display: flex; flex-direction: column; overflow: hidden; }
 .age-relto.is-mobilefull .age-relto__tabs { position: relative; z-index: 3; flex: none; margin: 0; padding: 2px 8px; min-height: 40px; background: #0d0b09; } /* la barre d'icônes reste toujours au-dessus et touchable */
 /* un seul volet à la fois, comme le plein écran du PC : la vue, ou les pages, ou les réglages */
