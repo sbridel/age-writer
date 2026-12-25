@@ -6,7 +6,7 @@
  */
 const NEWS = [
   {
-    v: "2.11.10",
+    v: "2.11.11",
     fr: {
       title: "Un Relto habité",
       letter: "On nous demandait si quelqu'un vivait là. Quelqu'un y vit : il y a un plateau sur la table basse du salon, une partie en cours, des pièces couchées et debout ; une lampe à la tête du lit ; et dans le couloir, les couleurs des six guildes. Asseyez-vous, la maison joue.",
@@ -20,7 +20,7 @@ const NEWS = [
         "**Baykh, un difficile plus fort** (2.11.4) : la machine voit plusieurs coups à l'avance, et le moyen juge mieux les routes ; une partie finie, deux taps sur le plateau en relancent une.",
         "**Baykh au salon** (2.11.5 et 2.11.6) : la partie en cours se lit de loin sur la table basse, à sa taille, les piles en relief, de la forme de l'habit.",
         "**Plein écran** (2.11.2) : la bande de l'heure ne prend plus le premier toucher en bas de l'image.",
-        "**Plein écran sur téléphone** (2.11.10) : depuis Obsidian 1.16, ses boutons restaient par-dessus le Relto ; l'interface d'Obsidian se cache maintenant le temps du plein écran.",
+        "**Plein écran sur téléphone** (2.11.10 et 2.11.11) : depuis Obsidian 1.16, ses boutons restaient par-dessus le Relto ; l'interface d'Obsidian se cache maintenant le temps du plein écran.",
       ],
     },
     en: {
@@ -36,7 +36,7 @@ const NEWS = [
         "**Baykh, a stronger hard level** (2.11.4): the machine sees several moves ahead, and the medium level judges roads better; once a game is over, two taps on the board start another.",
         "**Baykh in the lounge** (2.11.5 and 2.11.6): the game in progress can be read from afar on the low table, at its size, the stacks in relief, in the habit's shape.",
         "**Full screen** (2.11.2): the hour band no longer takes the first touch at the bottom of the picture.",
-        "**Full screen on phones** (2.11.10): since Obsidian 1.16, its buttons stayed on top of the Relto; Obsidian's interface is now hidden while the Relto is in full screen.",
+        "**Full screen on phones** (2.11.10 and 2.11.11): since Obsidian 1.16, its buttons stayed on top of the Relto; Obsidian's interface is now hidden while the Relto is in full screen.",
       ],
     },
   },

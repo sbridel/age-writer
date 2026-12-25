@@ -829,6 +829,8 @@
    qu'aucun z-index ne recouvre. Le temps du plein écran mobile, on cache toute l'interface d'Obsidian (le Relto est accroché à la page, hors de `.app-container`). */
 html body.age-relto-fullbody .app-container, html body.age-relto-fullbody .app-container .mobile-navbar, html body.age-relto-fullbody .app-container .view-header, html body.age-relto-fullbody .app-container .mobile-toolbar { visibility: hidden; }
 html body.age-relto-fullbody .app-container .mobile-navbar, html body.age-relto-fullbody .app-container .mobile-toolbar { display: none; }
+/* la fenêtre modale qui porte le Relto en plein écran : ni fond ni cadre, le Relto (fixé sur tout l'écran) est seul */
+.modal-container.age-relto-fullhost > .modal-bg, .modal-container.age-relto-fullhost > .modal.age-relto-fullmodal { display: none; }
 .age-relto.is-mobilefull { position: fixed; inset: 0; z-index: 10000; margin: 0; max-width: none; border-radius: 0; padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0); background: #0d0b09; display: flex; flex-direction: column; overflow: hidden; }
 .age-relto.is-mobilefull .age-relto__tabs { position: relative; z-index: 3; flex: none; margin: 0; padding: 2px 8px; min-height: 40px; background: #0d0b09; } /* la barre d'icônes reste toujours au-dessus et touchable */
 /* un seul volet à la fois, comme le plein écran du PC : la vue, ou les pages, ou les réglages */

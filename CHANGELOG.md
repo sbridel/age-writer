@@ -2,7 +2,12 @@
 
 All notable changes to Age Writer, newest first. Each version is also on the [Releases](https://github.com/sbridel/age-writer/releases) page. A more detailed developer log, in French, is kept in [`docs/NOTES-historique.md`](docs/NOTES-historique.md).
 
-## 2.11 — A lived-in Relto (2.11.0 to 2.11.10, 2026-11-25 to 2026-12-25)
+## 2.11 — A lived-in Relto (2.11.0 to 2.11.11, 2026-11-25 to 2026-12-25)
+
+### 2.11.11 — Full screen on Obsidian 1.16, second try
+
+#### Fixed
+- Phones: hiding Obsidian's page did not hide its native buttons. In full screen, the Relto now opens in one of Obsidian's own windows (without frame or background), over which Obsidian puts away its native bars; the back gesture leaves full screen.
 
 ### 2.11.10 — Full screen on Obsidian 1.16
 
