@@ -637,14 +637,22 @@ async function renderRelto(plugin, source, el, ctx) {
    * Le plein écran mobile : le Relto quitte sa place dans la note et s'accroche directement à la page (un parent d'Obsidian
    * peut être transformé, ce qui décalerait une vue fixée) ; un signet garde sa place pour l'y remettre.
    */
-  let fullMark = null;
+  let fullMark = null, fullModal = null;
+  /** Le support du plein écran mobile : une fenêtre modale d'Obsidian (Obsidian 1.16 range alors ses barres natives, qu'aucun élément de la page ne
+   *  recouvre ; le geste « retour » la ferme et quitte le plein écran), ou la page elle-même si la modale n'est pas disponible. */
+  const fullHost = (d) => {
+    try { if (obsidian.Modal && plugin.app) { const m = new obsidian.Modal(plugin.app); m.modalEl.addClass("age-relto-fullmodal"); m.onClose = () => { if (fullModal === m) { fullModal = null; mobileFull(false); } };
+      fullModal = m; m.open(); m.containerEl.addClass("age-relto-fullhost"); return m.containerEl; } } catch (e) { fullModal = null; }
+    return d.body;
+  };
+  const dropModal = () => { const m = fullModal; fullModal = null; if (m) try { m.close(); } catch (e) { /* rien */ } };
   const mobileFull = (on) => {
     const d = root.ownerDocument;
     if (on && !fullMark) {
-      fullMark = d.createComment("age-relto"); root.parentNode.insertBefore(fullMark, root); d.body.appendChild(root); root.addClass("is-mobilefull"); d.body.classList.add("age-relto-fullbody"); /* Obsidian 1.16 dessine ses boutons en natif, par-dessus la page : on cache son interface le temps du plein écran (styles.ext.css) */
-      const mark = fullMark, watch = window.setInterval(() => { if (fullMark !== mark) { window.clearInterval(watch); return; } if (!mark.isConnected) { window.clearInterval(watch); root.remove(); fullMark = null; d.body.classList.remove("age-relto-fullbody"); } }, 1000); // la note fermée ou redessinée : le Relto en plein écran s'en va avec elle
+      fullMark = d.createComment("age-relto"); root.parentNode.insertBefore(fullMark, root); fullHost(d).appendChild(root); root.addClass("is-mobilefull"); d.body.classList.add("age-relto-fullbody"); /* Obsidian 1.16 dessine ses boutons en natif, par-dessus la page : on cache aussi son interface le temps du plein écran (styles.ext.css) */
+      const mark = fullMark, watch = window.setInterval(() => { if (fullMark !== mark) { window.clearInterval(watch); return; } if (!mark.isConnected) { window.clearInterval(watch); root.remove(); fullMark = null; d.body.classList.remove("age-relto-fullbody"); dropModal(); } }, 1000); // la note fermée ou redessinée : le Relto en plein écran s'en va avec elle
     }
-    else if (!on && fullMark) { root.removeClass("is-mobilefull"); d.body.classList.remove("age-relto-fullbody"); if (fullMark.parentNode) fullMark.parentNode.replaceChild(root, fullMark); else root.remove(); fullMark = null; }
+    else if (!on && fullMark) { root.removeClass("is-mobilefull"); d.body.classList.remove("age-relto-fullbody"); if (fullMark.parentNode) fullMark.parentNode.replaceChild(root, fullMark); else root.remove(); fullMark = null; dropModal(); }
     if (renderer && !renderer.running) renderer.draw(0);
   };
   const toggleFull = () => {
